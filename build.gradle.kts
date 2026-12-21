@@ -17,7 +17,7 @@ plugins {
     java
     id("nebula.release") version "19.0.10"
     id("nebula.maven-nebula-publish") version "18.2.0"
-    id("com.bmuschko.docker-spring-boot-application") version "8.0.0"
+    id("com.bmuschko.docker-spring-boot-application") version "10.0.0"
     id("com.netflix.dgs.codegen").version("5.6.9").apply(false)
     id("org.owasp.dependencycheck") version "latest.release"
 }
@@ -46,7 +46,7 @@ repositories {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
