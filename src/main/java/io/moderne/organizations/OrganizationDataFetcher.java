@@ -16,52 +16,52 @@ import java.util.List;
 
 @DgsComponent
 public class OrganizationDataFetcher {
-    OrganizationTree organizationTree;
+  OrganizationTree organizationTree;
 
-    public OrganizationDataFetcher(OrganizationStructureService organizationStructureService) {
-        this.organizationTree = organizationStructureService.readOrganizationStructure();
+  public OrganizationDataFetcher(OrganizationStructureService organizationStructureService) {
+    this.organizationTree = organizationStructureService.readOrganizationStructure();
+  }
+
+  @DgsQuery
+  Mono<Commit> commitMessage(@InputArgument CommitInput commitInput, @InputArgument RepositoryInput repository) {
+    return Mono.fromCallable(() -> {
+      // here is where you would put custom logic to reach out to, e.g. JIRA
+      return new Commit(commitInput.getMessage());
+    });
+  }
+
+  @DgsQuery
+  Mono<Connection<Organization>> userOrganizationsPages(@InputArgument User user, DataFetchingEnvironment dfe) {
+    return Mono.fromCallable(() -> {
+      // Here we need to return at least the top level organizations that a user has access too.
+      // A user automatically gets access to all the children of the organizations returned here.
+      List<Organization> allAccessibleOrgs = new ArrayList<>();
+      for (io.moderne.organizations.Organization<?> org : organizationTree.roots()) {
+        allAccessibleOrgs.addAll(findAccessibleRootOrganizations(org, user));
+      }
+      return new SimpleListConnection<>(allAccessibleOrgs).get(dfe);
+    });
+  }
+
+  private Collection<Organization> findAccessibleRootOrganizations(
+              io.moderne.organizations.Organization<?> root,
+              User user) {
+    if (allowAccess(user, root.getId())) {
+      return List.of(mapOrganization(root));
     }
-
-    @DgsQuery
-    Mono<Commit> commitMessage(@InputArgument CommitInput commitInput, @InputArgument RepositoryInput repository) {
-        return Mono.fromCallable(() -> {
-            // here is where you would put custom logic to reach out to, e.g. JIRA
-            return new Commit(commitInput.getMessage());
-        });
-    }
-
-    @DgsQuery
-    Mono<Connection<Organization>> userOrganizationsPages(@InputArgument User user, DataFetchingEnvironment dfe) {
-        return Mono.fromCallable(() -> {
-            // Here we need to return at least the top level organizations that a user has access too.
-            // A user automatically gets access to all the children of the organizations returned here.
-            List<Organization> allAccessibleOrgs = new ArrayList<>();
-            for (io.moderne.organizations.Organization<?> org : organizationTree.roots()) {
-                allAccessibleOrgs.addAll(findAccessibleRootOrganizations(org, user));
-            }
-            return new SimpleListConnection<>(allAccessibleOrgs).get(dfe);
-        });
-    }
-
-    private Collection<Organization> findAccessibleRootOrganizations(
-            io.moderne.organizations.Organization<?> root,
-            User user) {
-        if (allowAccess(user, root.getId())) {
-            return List.of(mapOrganization(root));
-        }
-        return organizationTree.findChildren(root.getId()).stream()
+    return organizationTree.findChildren(root.getId()).stream()
                 .flatMap(child -> findAccessibleRootOrganizations(child, user).stream())
                 .toList();
-    }
+  }
 
-    private boolean allowAccess(User user, String orgId) {
-        // Determine if a user should have access to the organization
-        return true;
-    }
+  private boolean allowAccess(User user, String orgId) {
+    // Determine if a user should have access to the organization
+    return true;
+  }
 
-    private Organization mapOrganization(io.moderne.organizations.Organization<?> org) {
-        return Organization.newBuilder()
+  private Organization mapOrganization(io.moderne.organizations.Organization<?> org) {
+    return Organization.newBuilder()
                 .id(org.getId())
                 .build();
-    }
+  }
 }
