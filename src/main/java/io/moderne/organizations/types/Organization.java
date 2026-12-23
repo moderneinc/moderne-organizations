@@ -24,7 +24,7 @@ public class Organization {
 
   @Override
   public String toString() {
-    return "Organization{" + "id='" + id +"}";
+    return "Organization{" + "id='" + id + "}";
   }
 
   @Override
@@ -32,7 +32,7 @@ public class Organization {
     if (this == o) {
       return true;
     }
-    if (o == null || getClass() != o.getClass()){
+    if (o == null || getClass() != o.getClass()) {
       return false;
     }
     Organization that = (Organization) o;
@@ -52,9 +52,9 @@ public class Organization {
     private String id;
 
     public Organization build() {
-                  io.moderne.organizations.types.Organization result = new io.moderne.organizations.types.Organization();
-                      result.id = this.id;
-                      return result;
+      io.moderne.organizations.types.Organization result = new io.moderne.organizations.types.Organization();
+      result.id = this.id;
+      return result;
     }
 
     public io.moderne.organizations.types.Organization.Builder id(String id) {

@@ -17,7 +17,7 @@ public class PageInfo {
   }
 
   public PageInfo(boolean hasPreviousPage, boolean hasNextPage, String startCursor,
-      String endCursor) {
+                  String endCursor) {
     this.hasPreviousPage = hasPreviousPage;
     this.hasNextPage = hasNextPage;
     this.startCursor = startCursor;
@@ -58,18 +58,18 @@ public class PageInfo {
 
   @Override
   public String toString() {
-    return "PageInfo{" + "hasPreviousPage='" + hasPreviousPage + "'," +"hasNextPage='" + hasNextPage + "'," +"startCursor='" + startCursor + "'," +"endCursor='" + endCursor + "'" +"}";
+    return "PageInfo{" + "hasPreviousPage='" + hasPreviousPage + "'," + "hasNextPage='" + hasNextPage + "'," + "startCursor='" + startCursor + "'," + "endCursor='" + endCursor + "'" + "}";
   }
 
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        PageInfo that = (PageInfo) o;
-        return hasPreviousPage == that.hasPreviousPage &&
-                            hasNextPage == that.hasNextPage &&
-                            java.util.Objects.equals(startCursor, that.startCursor) &&
-                            java.util.Objects.equals(endCursor, that.endCursor);
+    if (o == null || getClass() != o.getClass()) return false;
+    PageInfo that = (PageInfo) o;
+    return hasPreviousPage == that.hasPreviousPage &&
+                hasNextPage == that.hasNextPage &&
+                java.util.Objects.equals(startCursor, that.startCursor) &&
+                java.util.Objects.equals(endCursor, that.endCursor);
   }
 
   @Override
@@ -91,16 +91,16 @@ public class PageInfo {
     private String endCursor;
 
     public PageInfo build() {
-                  io.moderne.organizations.types.PageInfo result = new io.moderne.organizations.types.PageInfo();
-                      result.hasPreviousPage = this.hasPreviousPage;
-          result.hasNextPage = this.hasNextPage;
-          result.startCursor = this.startCursor;
-          result.endCursor = this.endCursor;
-                      return result;
+      io.moderne.organizations.types.PageInfo result = new io.moderne.organizations.types.PageInfo();
+      result.hasPreviousPage = this.hasPreviousPage;
+      result.hasNextPage = this.hasNextPage;
+      result.startCursor = this.startCursor;
+      result.endCursor = this.endCursor;
+      return result;
     }
 
     public io.moderne.organizations.types.PageInfo.Builder hasPreviousPage(
-        boolean hasPreviousPage) {
+                boolean hasPreviousPage) {
       this.hasPreviousPage = hasPreviousPage;
       return this;
     }

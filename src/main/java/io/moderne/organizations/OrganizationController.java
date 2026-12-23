@@ -11,17 +11,17 @@ import reactor.core.publisher.Flux;
 
 @RestController
 public class OrganizationController {
-    OrganizationStructureService organizationStructureService;
+  OrganizationStructureService organizationStructureService;
 
-    public OrganizationController(OrganizationStructureService organizationStructureService) {
-        this.organizationStructureService = organizationStructureService;
-    }
+  public OrganizationController(OrganizationStructureService organizationStructureService) {
+    this.organizationStructureService = organizationStructureService;
+  }
 
-    @GetMapping("/organizations")
-    Flux<DataBuffer> getOrganizations(ServerHttpResponse response) {
-        response.getHeaders().setContentType(MediaType.TEXT_PLAIN);
-        response.getHeaders().add("Content-Disposition", "attachment; filename=repos.csv");
+  @GetMapping("/organizations")
+  Flux<DataBuffer> getOrganizations(ServerHttpResponse response) {
+    response.getHeaders().setContentType(MediaType.TEXT_PLAIN);
+    response.getHeaders().add("Content-Disposition", "attachment; filename=repos.csv");
 
-        return DataBufferUtils.readInputStream(() -> organizationStructureService.loadReposCsvInputStream(), new DefaultDataBufferFactory(), 4096);
-    }
+    return DataBufferUtils.readInputStream(() -> organizationStructureService.loadReposCsvInputStream(), new DefaultDataBufferFactory(), 4096);
+  }
 }
