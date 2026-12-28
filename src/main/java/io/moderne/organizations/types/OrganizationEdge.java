@@ -35,16 +35,16 @@ public class OrganizationEdge {
 
   @Override
   public String toString() {
-    return "OrganizationEdge{" + "node='" + node + "'," +"cursor='" + cursor + "'" +"}";
+    return "OrganizationEdge{" + "node='" + node + "'," + "cursor='" + cursor + "'" + "}";
   }
 
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        OrganizationEdge that = (OrganizationEdge) o;
-        return java.util.Objects.equals(node, that.node) &&
-                            java.util.Objects.equals(cursor, that.cursor);
+    if (o == null || getClass() != o.getClass()) return false;
+    OrganizationEdge that = (OrganizationEdge) o;
+    return java.util.Objects.equals(node, that.node) &&
+                java.util.Objects.equals(cursor, that.cursor);
   }
 
   @Override
@@ -62,10 +62,10 @@ public class OrganizationEdge {
     private String cursor;
 
     public OrganizationEdge build() {
-                  io.moderne.organizations.types.OrganizationEdge result = new io.moderne.organizations.types.OrganizationEdge();
-                      result.node = this.node;
-          result.cursor = this.cursor;
-                      return result;
+      io.moderne.organizations.types.OrganizationEdge result = new io.moderne.organizations.types.OrganizationEdge();
+      result.node = this.node;
+      result.cursor = this.cursor;
+      return result;
     }
 
     public io.moderne.organizations.types.OrganizationEdge.Builder node(Organization node) {

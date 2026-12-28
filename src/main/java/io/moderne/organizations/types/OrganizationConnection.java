@@ -36,16 +36,16 @@ public class OrganizationConnection {
 
   @Override
   public String toString() {
-    return "OrganizationConnection{" + "edges='" + edges + "'," +"pageInfo='" + pageInfo + "'" +"}";
+    return "OrganizationConnection{" + "edges='" + edges + "'," + "pageInfo='" + pageInfo + "'" + "}";
   }
 
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        OrganizationConnection that = (OrganizationConnection) o;
-        return java.util.Objects.equals(edges, that.edges) &&
-                            java.util.Objects.equals(pageInfo, that.pageInfo);
+    if (o == null || getClass() != o.getClass()) return false;
+    OrganizationConnection that = (OrganizationConnection) o;
+    return java.util.Objects.equals(edges, that.edges) &&
+                java.util.Objects.equals(pageInfo, that.pageInfo);
   }
 
   @Override
@@ -63,20 +63,20 @@ public class OrganizationConnection {
     private PageInfo pageInfo;
 
     public OrganizationConnection build() {
-                  io.moderne.organizations.types.OrganizationConnection result = new io.moderne.organizations.types.OrganizationConnection();
-                      result.edges = this.edges;
-          result.pageInfo = this.pageInfo;
-                      return result;
+      io.moderne.organizations.types.OrganizationConnection result = new io.moderne.organizations.types.OrganizationConnection();
+      result.edges = this.edges;
+      result.pageInfo = this.pageInfo;
+      return result;
     }
 
     public io.moderne.organizations.types.OrganizationConnection.Builder edges(
-        List<OrganizationEdge> edges) {
+                List<OrganizationEdge> edges) {
       this.edges = edges;
       return this;
     }
 
     public io.moderne.organizations.types.OrganizationConnection.Builder pageInfo(
-        PageInfo pageInfo) {
+                PageInfo pageInfo) {
       this.pageInfo = pageInfo;
       return this;
     }

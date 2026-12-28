@@ -24,15 +24,15 @@ public class CommitInput {
 
   @Override
   public String toString() {
-    return "CommitInput{" + "message='" + message + "'" +"}";
+    return "CommitInput{" + "message='" + message + "'" + "}";
   }
 
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        CommitInput that = (CommitInput) o;
-        return java.util.Objects.equals(message, that.message);
+    if (o == null || getClass() != o.getClass()) return false;
+    CommitInput that = (CommitInput) o;
+    return java.util.Objects.equals(message, that.message);
   }
 
   @Override
@@ -49,8 +49,8 @@ public class CommitInput {
 
     public CommitInput build() {
       io.moderne.organizations.types.CommitInput result = new io.moderne.organizations.types.CommitInput();
-          result.message = this.message;
-          return result;
+      result.message = this.message;
+      return result;
     }
 
     public io.moderne.organizations.types.CommitInput.Builder message(String message) {

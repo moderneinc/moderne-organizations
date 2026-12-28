@@ -15,40 +15,40 @@ import java.util.*;
  */
 @Service
 public class OrganizationStructureService {
-    private static final String DEFAULT_REPOS_CSV = "repos.csv";
+  private static final String DEFAULT_REPOS_CSV = "repos.csv";
 
-    @Nullable
-    private final Path reposCsvPath;
+  @Nullable
+  private final Path reposCsvPath;
 
-    public OrganizationStructureService(ModerneConfiguration moderneConfiguration) {
-        this.reposCsvPath = moderneConfiguration.getReposCsvPath();
+  public OrganizationStructureService(ModerneConfiguration moderneConfiguration) {
+    this.reposCsvPath = moderneConfiguration.getReposCsvPath();
+  }
+
+  OrganizationTree readOrganizationStructure() {
+    Organization<?> parsedOrganization = new OrganizationReader().fromCsv(loadReposCsvInputStream());
+    return new OrganizationTree(findAllOrganizations(parsedOrganization));
+  }
+
+  public InputStream loadReposCsvInputStream() {
+    try {
+      if (reposCsvPath != null && reposCsvPath.toFile().exists()) {
+        return new FileInputStream(reposCsvPath.toFile());
+      } else {
+        return new ClassPathResource(reposCsvPath != null ? reposCsvPath.toString() : DEFAULT_REPOS_CSV).getInputStream();
+      }
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
     }
+  }
 
-    OrganizationTree readOrganizationStructure() {
-        Organization<?> parsedOrganization = new OrganizationReader().fromCsv(loadReposCsvInputStream());
-        return new OrganizationTree(findAllOrganizations(parsedOrganization));
+  private Collection<Organization<?>> findAllOrganizations(Organization<?> organization) {
+    Collection<Organization<?>> organizations = new ArrayList<>();
+    if (!organization.isRoot()) {
+      organizations.add(organization);
     }
-
-    public InputStream loadReposCsvInputStream() {
-        try {
-            if (reposCsvPath != null && reposCsvPath.toFile().exists()) {
-                return new FileInputStream(reposCsvPath.toFile());
-            } else {
-                return new ClassPathResource(reposCsvPath != null ? reposCsvPath.toString() : DEFAULT_REPOS_CSV).getInputStream();
-            }
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+    for (Organization<?> child : organization.getChildren()) {
+      organizations.addAll(findAllOrganizations(child));
     }
-
-    private Collection<Organization<?>> findAllOrganizations(Organization<?> organization) {
-        Collection<Organization<?>> organizations = new ArrayList<>();
-        if(!organization.isRoot()) {
-            organizations.add(organization);
-        }
-        for (Organization<?> child : organization.getChildren()) {
-            organizations.addAll(findAllOrganizations(child));
-        }
-        return organizations;
-    }
+    return organizations;
+  }
 }

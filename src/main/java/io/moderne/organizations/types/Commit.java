@@ -24,15 +24,15 @@ public class Commit {
 
   @Override
   public String toString() {
-    return "Commit{" + "message='" + message + "'" +"}";
+    return "Commit{" + "message='" + message + "'" + "}";
   }
 
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Commit that = (Commit) o;
-        return java.util.Objects.equals(message, that.message);
+    if (o == null || getClass() != o.getClass()) return false;
+    Commit that = (Commit) o;
+    return java.util.Objects.equals(message, that.message);
   }
 
   @Override
@@ -49,8 +49,8 @@ public class Commit {
 
     public Commit build() {
       io.moderne.organizations.types.Commit result = new io.moderne.organizations.types.Commit();
-          result.message = this.message;
-          return result;
+      result.message = this.message;
+      return result;
     }
 
     public io.moderne.organizations.types.Commit.Builder message(String message) {
