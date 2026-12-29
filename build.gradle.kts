@@ -19,20 +19,10 @@ plugins {
     id("nebula.maven-nebula-publish") version "18.2.0"
     id("com.bmuschko.docker-spring-boot-application") version "8.0.0"
     id("com.netflix.dgs.codegen").version("5.6.9").apply(false)
-    id("org.owasp.dependencycheck") version "latest.release"
 }
 
 configure<nebula.plugin.release.git.base.ReleasePluginExtension> {
     defaultVersionStrategy = nebula.plugin.release.NetflixOssStrategies.SNAPSHOT(project)
-}
-
-dependencyCheck {
-    analyzers.assemblyEnabled = false
-    analyzers.centralEnabled = System.getenv("CENTRAL_ANALYZER_ENABLED").toBoolean()
-    analyzers.ossIndex.username = System.getenv("OSSINDEX_USERNAME")
-    analyzers.ossIndex.password = System.getenv("OSSINDEX_PASSWORD")
-    suppressionFile = "suppressions.xml"
-    format = project.properties["dependencyCheckFormat"] as String? ?: "HTML"
 }
 
 group = "io.moderne"
